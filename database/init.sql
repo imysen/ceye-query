@@ -1,0 +1,34 @@
+-- 创建主表
+CREATE TABLE IF NOT EXISTS persons (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  id_card VARCHAR(20) NOT NULL,
+  gender VARCHAR(10),
+  age INT,
+  birth_date DATE,
+  address TEXT
+);
+
+-- 创建附加项表
+CREATE TABLE IF NOT EXISTS additional_info (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  person_id INT,
+  key_name VARCHAR(50),
+  key_value TEXT,
+  FOREIGN KEY (person_id) REFERENCES persons(id) ON DELETE CASCADE
+);
+
+-- 创建日志表
+CREATE TABLE IF NOT EXISTS logs (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  ip VARCHAR(45) NOT NULL,
+  keyword VARCHAR(255) NOT NULL,
+  timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 创建管理员表
+CREATE TABLE IF NOT EXISTS admins (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) UNIQUE NOT NULL,
+  password VARCHAR(255) NOT NULL
+);
