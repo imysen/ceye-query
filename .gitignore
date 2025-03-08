@@ -1,0 +1,51 @@
+# 安装、编译和测试产物
+node_modules/
+.pnpm-store/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+*.log
+playwright-report/
+test-results/
+
+# 本地配置和凭证
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.url
+
+# 名册、临时上传、数据库导出与快照
+uploads/
+.backups/
+backups/
+*.qsb
+*.qsb.part
+*.xls
+*.xlsx
+*.xlsm
+*.csv
+*.tsv
+*.sql
+!/database/init.sql
+*.sql.*
+*.dump
+*.sqlite*
+*.db
+*.bak
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# 本地工具
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
