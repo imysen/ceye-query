@@ -1,0 +1,50 @@
+{
+  "name": "ceye-query",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22.18.0",
+    "pnpm": ">=10"
+  },
+  "scripts": {
+    "build": "pnpm typecheck && tsc -p backend/tsconfig.json && vite build frontend",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "start": "node --env-file-if-exists=.env dist/backend/src/index.js",
+    "db:init": "node --env-file-if-exists=.env scripts/init-db.mjs",
+    "test": "tsc -p backend/tsconfig.json && node --test tests/unit.test.mjs",
+    "test:mysql": "node --env-file-if-exists=.env.test --test tests/mysql.test.mjs",
+    "user:set": "node --env-file-if-exists=.env scripts/init-db.mjs account",
+    "env:init": "node scripts/setup.mjs"
+  },
+  "dependencies": {
+    "cookie": "^1.0.2",
+    "exceljs": "4.4.0",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.3.0",
+    "helmet": "^9.0.0",
+    "multer": "^2.1.1",
+    "mysql2": "^3.15.0",
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.0.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/yauzl": "^3.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "exceljs>uuid": "^11.1.1",
+      "exceljs>unzipper": "^0.12.5",
+      "glob@<14.0.6": "^14.0.6"
+    }
+  }
+}
