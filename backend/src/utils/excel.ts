@@ -3,7 +3,7 @@ import { fromBufferPromise } from 'yauzl';
 import { RequestError } from './db.js';
 
 export const columns = ['姓名', '身份证', '性别', '年龄', '出生日期', '住址'];
-const aliases = new Map([['身份证号', '身份证'], ['身份证号码', '身份证'], ['证件号', '身份证'], ['地址', '住址'], ['出生年月日', '出生日期']]);
+export const aliases = new Map([['身份证号', '身份证'], ['身份证号码', '身份证'], ['证件号', '身份证'], ['地址', '住址'], ['出生年月日', '出生日期']]);
 const maxExpanded = 24 * 1024 * 1024;
 export interface ImportRow {
   name: string;

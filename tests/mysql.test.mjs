@@ -7,7 +7,7 @@ import { createApp } from '../dist/backend/src/app.js';
 import { createDatabase, settings, requireSchema } from '../dist/backend/src/utils/db.js';
 import { passwordHash } from '../dist/backend/src/routes/auth.js';
 
-const config = settings();
+const config = { ...settings(), entry: '' };
 if (!config.database.database.endsWith('_test') || !['localhost','127.0.0.1','::1'].includes(config.database.host)) {
   throw new Error('只允许在本机独立的 *_test 测试库运行。');
 }
@@ -25,6 +25,7 @@ test('真实 MySQL：登录、权限、Excel 导入、分页查询、审计、�
   t.after(async () => {
     server.close();
     try {
+      await pool.execute('DELETE FROM record_changes WHERE actor IN (?,?)', [admin,viewer]);
       await pool.execute('DELETE FROM persons WHERE id_card LIKE ? AND name LIKE ?', [prefix+'-%',prefix+'%']);
       await pool.execute('DELETE FROM audit_events WHERE actor IN (?,?)', [admin,viewer]);
       await pool.execute('DELETE FROM app_users WHERE username IN (?,?)', [admin,viewer]);
