@@ -1,6 +1,7 @@
 {
   "name": "ceye-query",
   "version": "2.0.0",
+  "license": "MIT",
   "description": "册页 · 支持拼音检索、Excel 导入导出和角色权限的自托管人员档案系统",
   "repository": {
     "type": "git",
