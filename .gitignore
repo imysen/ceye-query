@@ -6,6 +6,7 @@ build/
 coverage/
 *.tsbuildinfo
 *.log
+logs/
 playwright-report/
 test-results/
 
@@ -20,11 +21,15 @@ test-results/
 *.p12
 *.crt
 *.url
+*.har
+*.local
+secrets/
 
 # 名册、临时上传、数据库导出与快照
 uploads/
 .backups/
 backups/
+snapshots/
 *.qsb
 *.qsb.part
 *.xls
